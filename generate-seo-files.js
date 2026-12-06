@@ -35,15 +35,14 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 </urlset>`;
 
 // Generate robots.txt
-const robots = `User-agent: *
+const robots = process.env.ROBOTS && process.env.ROBOTS.includes('noindex')
+  ? `User-agent: *
+Disallow: /`
+  : `User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: ${siteUrl}sitemap.xml
-
-# Allow all search engines to crawl the site
-# This is appropriate for a political campaign website
-# that wants maximum visibility and discoverability`;
+Sitemap: ${siteUrl}sitemap.xml`;
 
 // Write files to public directory
 writeFileSync(resolve(process.cwd(), 'public/sitemap.xml'), sitemap);

@@ -39,6 +39,11 @@ jobs:
         run: npm ci
       - name: Build
         run: npm run build
+        env:
+          # GitHub Pages project site: served from /lisa-bennett/ as an archived copy
+          BASE_PATH: /lisa-bennett/
+          SITE_URL: https://jonssmall.github.io/lisa-bennett/
+          ROBOTS: noindex,nofollow
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

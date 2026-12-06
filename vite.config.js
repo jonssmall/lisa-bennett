@@ -10,9 +10,15 @@ const handlebarsHelpers = {
   or: (a, b) => a || b
 }
 
+// Base path and public URL come from the environment so the same source can be
+// served from a custom domain (defaults) or a GitHub Pages project path.
+const basePath = process.env.BASE_PATH || '/'
+const siteUrl = process.env.SITE_URL || 'https://www.lisabennettforassembly.com/'
+const robots = process.env.ROBOTS || 'index,follow'
+
 // https://vitejs.dev/config/
 export default defineConfig({
-  base: '/',
+  base: basePath,
   assetsInclude: ['**/*.xml', '**/*.txt'],
   plugins: [
     handlebars({
@@ -35,7 +41,9 @@ export default defineConfig({
           environment: 'development',
           
           // SEO Variables
-          siteUrl: 'https://www.lisabennettforassembly.com/',
+          siteUrl,
+          basePath,
+          robots,
           canonical_path: '',
           
           // Campaign Details
